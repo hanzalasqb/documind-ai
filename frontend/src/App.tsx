@@ -14,7 +14,7 @@ export default function App() {
   const bottom = useRef<HTMLDivElement>(null);
 
   useEffect(() => { listDocs().then(setDocs).catch(() => setError("Backend not reachable")); }, []);
-  useEffect(() => bottom.current?.scrollIntoView({ behavior: "smooth" }), [messages]);
+  useEffect(() => { bottom.current?.scrollIntoView({ behavior: "smooth" }); }, [messages]);
 
   async function onUpload(files: FileList | null) {
     if (!files) return;
